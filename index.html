@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cipher Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="desk">
+
+  <header class="desk-header">
+    <span class="eyebrow">Signals &middot; Encode / Decode</span>
+    <h1>Cipher Desk</h1>
+    <p class="subhead">Pick a method, set a key if it needs one, run the message through.</p>
+  </header>
+
+  <main class="panel">
+
+    <div class="field-group">
+      <span class="field-label">Method</span>
+      <div class="dial-row" id="cipherDials" role="radiogroup" aria-label="Cipher method">
+        <button type="button" class="dial" data-cipher="caesar" aria-pressed="true">
+          <span class="dial-glyph">C</span>
+          <span class="dial-label">Caesar</span>
+        </button>
+        <button type="button" class="dial" data-cipher="vigenere" aria-pressed="false">
+          <span class="dial-glyph">V</span>
+          <span class="dial-label">Vigen&egrave;re</span>
+        </button>
+        <button type="button" class="dial" data-cipher="atbash" aria-pressed="false">
+          <span class="dial-glyph">A</span>
+          <span class="dial-label">Atbash</span>
+        </button>
+        <button type="button" class="dial" data-cipher="xor" aria-pressed="false">
+          <span class="dial-glyph">X</span>
+          <span class="dial-label">XOR</span>
+        </button>
+        <button type="button" class="dial" data-cipher="reverse" aria-pressed="false">
+          <span class="dial-glyph">R</span>
+          <span class="dial-label">Reverse</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="key">Key</label>
+      <input type="text" id="key" placeholder="e.g. 3" autocomplete="off">
+      <span class="hint" id="keyHint">Caesar shifts every letter by a number, like 3.</span>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="text">Message</label>
+      <textarea id="text" placeholder="Type or paste the text to transform&hellip;"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="encryptBtn" type="button">Encrypt &rarr;</button>
+      <button class="btn btn-ghost" id="decryptBtn" type="button">&larr; Decrypt</button>
+    </div>
+
+    <p class="error" id="errorMsg" hidden></p>
+
+    <div class="output-block">
+      <div class="output-head">
+        <span class="field-label">Output</span>
+        <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+      </div>
+      <div class="output" id="output" aria-live="polite"></div>
+    </div>
+
+  </main>
+
+  <footer class="desk-footer">Runs entirely in your browser &mdash; nothing leaves this page.</footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
