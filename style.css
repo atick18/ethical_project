@@ -302,3 +302,24 @@ input[disabled] {
   .desk-header h1 { font-size: 30px; }
   .dial { min-width: 56px; }
 }
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--muted);
+  border: 1px solid var(--panel-edge);
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.back-link:hover {
+  color: var(--brass-bright);
+  border-color: var(--brass-bright);
+  background-color: rgba(184, 134, 59, 0.05);
+}
